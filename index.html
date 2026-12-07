@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f2">
+  <meta name="description" content="Daily Fit helps you keep an eye on meals, movement, water, and wellness goals.">
+  <title>Daily Fit — your daily wellness dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Daily Fit home"><span class="brand-mark">✳</span><span>daily<span class="brand-light">fit</span></span></a>
+      <div class="side-label">YOUR SPACE</div>
+      <nav class="nav-links">
+        <a class="nav-link active" href="#home"><span class="nav-icon">◫</span>Overview</a>
+        <a class="nav-link" href="#nutrition"><span class="nav-icon">◉</span>Nutrition</a>
+        <a class="nav-link" href="#movement"><span class="nav-icon">↗</span>Movement</a>
+        <a class="nav-link" href="#hydration"><span class="nav-icon">♧</span>Hydration</a>
+        <a class="nav-link" href="#profile"><span class="nav-icon">⚙</span>Your goals</a>
+      </nav>
+      <div class="sidebar-note"><span class="note-icon">✦</span><p>Small steps add up.<br><strong>Keep showing up.</strong></p><span class="note-spark">✳</span></div>
+      <div class="sidebar-footer"><span class="status-dot"></span> Your data stays on this device</div>
+    </aside>
+
+    <main id="home" class="main-content">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">✳</span> daily<span class="brand-light">fit</span></div>
+        <div class="date-label"><span class="date-dot"></span><span id="today-label">TODAY</span></div>
+        <a class="profile-button" href="#profile"><span class="avatar">D</span><span class="profile-name">My profile</span><span class="chevron">⌄</span></a>
+      </header>
+
+      <section class="welcome-row">
+        <div><p class="eyebrow">YOUR DAILY CHECK-IN</p><h1>A little better, <span>every day.</span></h1><p class="welcome-subtitle">Your wellness, all in one place. Progress over perfection.</p></div>
+        <div class="streak-pill"><span>✦</span> Your pace, your progress</div>
+      </section>
+
+      <section class="summary-grid" aria-label="Today's summary">
+        <article class="summary-card calories-card">
+          <div class="card-heading"><span class="card-icon orange">◉</span><span class="card-title">CALORIES IN</span><span class="more-dot">•••</span></div>
+          <div class="metric-row"><strong id="calories-total">0</strong><span>kcal</span></div>
+          <p class="metric-caption"><span id="calories-target-caption">Set a goal</span><span class="separator">·</span><span id="calories-remaining">No target yet</span></p>
+          <div class="progress-track"><div class="progress-fill orange-fill" id="calorie-progress"></div></div>
+          <a class="card-action" href="#nutrition">Log a meal <span>↗</span></a>
+        </article>
+        <article class="summary-card movement-card">
+          <div class="card-heading"><span class="card-icon green">↗</span><span class="card-title">MOVEMENT</span><span class="more-dot">•••</span></div>
+          <div class="metric-row"><strong id="exercise-minutes">0</strong><span>min</span></div>
+          <p class="metric-caption"><span id="exercise-count">No activities yet</span></p>
+          <div class="progress-track"><div class="progress-fill green-fill" id="exercise-progress"></div></div>
+          <a class="card-action" href="#movement">Log activity <span>↗</span></a>
+        </article>
+        <article class="summary-card water-card">
+          <div class="card-heading"><span class="card-icon blue">♧</span><span class="card-title">WATER</span><span class="more-dot">•••</span></div>
+          <div class="metric-row"><strong id="water-total">0</strong><span>ml</span></div>
+          <p class="metric-caption"><span id="water-target-caption">Suggested goal: 2,000 ml</span></p>
+          <div class="progress-track"><div class="progress-fill blue-fill" id="water-progress"></div></div>
+          <button class="card-action text-action" type="button" data-water-add="250">Add a glass <span>＋</span></button>
+        </article>
+      </section>
+
+      <div class="content-grid">
+        <div class="left-column">
+          <section class="panel nutrition-panel" id="nutrition">
+            <div class="section-heading"><div><p class="eyebrow">FUEL YOUR DAY</p><h2>Nutrition <span class="heading-emoji">🥑</span></h2></div><span class="date-chip">TODAY</span></div>
+            <div class="nutrition-overview">
+              <div class="calorie-ring" id="calorie-ring"><div class="ring-center"><strong id="ring-consumed">0</strong><span>kcal eaten</span></div></div>
+              <div class="nutrition-stats"><div><span class="legend-dot eaten-dot"></span><span>Consumed</span><strong id="nutrition-consumed">0 kcal</strong></div><div><span class="legend-dot goal-dot"></span><span>Daily target</span><strong id="nutrition-target">Not set</strong></div><div><span class="legend-dot left-dot"></span><span>Remaining</span><strong id="nutrition-left">—</strong></div></div>
+            </div>
+            <form id="food-form" class="entry-form">
+              <label class="field-label" for="food-name">ADD FOOD OR DRINK</label>
+              <div class="form-row"><input id="food-name" name="name" placeholder="e.g. Oatmeal with berries" maxlength="60" required><input id="food-calories" name="calories" type="number" min="1" max="10000" placeholder="kcal" aria-label="Calories" required><button class="add-button" type="submit" aria-label="Add food">＋</button></div>
+            </form>
+            <div class="list-heading"><h3>Today's log</h3><span id="food-count" class="count-label">0 items</span></div>
+            <ul id="food-list" class="entry-list"><li class="empty-state">Your food log will show up here.</li></ul>
+          </section>
+
+          <section class="panel movement-panel" id="movement">
+            <div class="section-heading"><div><p class="eyebrow">MOVE HOW YOU LIKE</p><h2>Movement <span class="heading-emoji">🏃</span></h2></div><span class="goal-tag"><span class="goal-dot-small"></span> 30 min daily goal</span></div>
+            <div class="movement-summary"><div class="movement-number"><strong id="movement-total-large">0</strong><span>minutes today</span></div><div class="movement-bar-wrap"><div class="movement-bar"><span id="movement-bar-fill"></span></div><span id="movement-goal-text">30 min goal</span></div></div>
+            <form id="exercise-form" class="entry-form">
+              <label class="field-label" for="exercise-name">LOG AN ACTIVITY</label>
+              <div class="form-row exercise-row"><input id="exercise-name" name="name" placeholder="e.g. Walk, yoga, cycling" maxlength="60" required><input id="exercise-minutes-input" name="minutes" type="number" min="1" max="1440" placeholder="min" aria-label="Duration in minutes" required><button class="add-button green-add" type="submit" aria-label="Add activity">＋</button></div>
+            </form>
+            <ul id="exercise-list" class="entry-list"><li class="empty-state">Any movement counts. Log yours here.</li></ul>
+          </section>
+        </div>
+
+        <div class="right-column">
+          <section class="panel hydration-panel" id="hydration">
+            <div class="section-heading"><div><p class="eyebrow">STAY REFRESHED</p><h2>Hydration <span class="heading-emoji">💧</span></h2></div></div>
+            <div class="water-visual"><div class="water-glass"><div class="water-level" id="water-level"></div><span class="glass-mark mark-one">·</span><span class="glass-mark mark-two">·</span><span class="glass-mark mark-three">·</span><span class="glass-drop">⌁</span></div><div class="water-copy"><strong id="water-card-total">0 <small>ml</small></strong><span>of <span id="water-target-inline">2,000</span> ml daily goal</span><div class="water-percent" id="water-percent">0% complete</div></div></div>
+            <div class="water-actions"><button type="button" class="water-button" data-water-add="250"><span>＋</span> 250 ml</button><button type="button" class="water-button" data-water-add="500"><span>＋</span> 500 ml</button></div>
+            <form id="water-form" class="custom-water-form"><label for="water-custom">Custom amount</label><div class="form-row"><input id="water-custom" type="number" min="1" max="5000" placeholder="ml" required><button class="small-add" type="submit">Add</button></div></form>
+            <p class="hydration-note">Water needs vary. Adjust your goal to suit you.</p>
+          </section>
+
+          <section class="panel body-panel" id="profile">
+            <div class="section-heading"><div><p class="eyebrow">YOUR PERSONAL BASELINE</p><h2>Body & goals <span class="heading-emoji">✦</span></h2></div></div>
+            <form id="profile-form" class="profile-form">
+              <div class="two-fields"><label>Age <span>years</span><input id="age" type="number" min="18" max="100" placeholder="e.g. 30"></label><label>Calculation setting<select id="formula-setting"><option value="female">Female formula</option><option value="male">Male formula</option></select></label></div>
+              <div class="two-fields"><label>Height <span>cm</span><input id="height" type="number" min="100" max="250" step="0.1" placeholder="e.g. 170"></label><label>Weight <span>kg</span><input id="weight" type="number" min="30" max="350" step="0.1" placeholder="e.g. 70"></label></div>
+              <label>Activity level<select id="activity-level"><option value="1.2">Mostly sitting / little exercise</option><option value="1.375">Light activity (1–3 days/week)</option><option value="1.55">Moderate activity (3–5 days/week)</option><option value="1.725">Very active (6–7 days/week)</option><option value="1.9">Highly active / physical job</option></select></label>
+              <label>My goal<select id="weight-goal"><option value="maintain">Maintain my weight</option><option value="lose">Lose weight gradually</option><option value="gain">Gain weight gradually</option></select></label>
+              <button class="save-goals" type="submit">Calculate my estimates <span>→</span></button>
+            </form>
+            <div class="body-results" id="body-results" aria-live="polite"><div class="result-item"><span>BMI estimate</span><strong id="bmi-result">—</strong></div><div class="result-item"><span>Daily calorie estimate</span><strong id="target-result">—</strong></div><p id="bmi-note">Add your details to see personal estimates.</p></div>
+            <p class="disclaimer">Estimates only, not medical advice. This calculator is for adults. Please consult a healthcare professional for advice tailored to you, especially if you are pregnant, have a medical condition, or have a history of disordered eating.</p>
+          </section>
+          <button class="reset-button" id="reset-day" type="button">Reset today's logs</button>
+        </div>
+      </div>
+      <footer class="page-footer"><span>✳ dailyfit</span><span>Wellness is personal. Find a pace that feels right.</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
